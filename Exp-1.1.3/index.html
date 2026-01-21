@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Admin Dashboard</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    background: #111827;
+    color: white;
+}
+.dashboard {
+    display: flex;
+    height: 100vh;
+}
+.sidebar {
+    width: 220px;
+    background: #1f2937;
+    padding: 20px;
+}
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.sidebar button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #374151;
+    color: white;
+    font-size: 15px;
+}
+.sidebar button:hover {
+    background: #4b5563;
+}
+.main-content {
+    flex: 1;
+    padding: 20px;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.theme-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.box-container {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.box {
+    height: 120px;
+    background: #1f2937;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+.light {
+    background: #f3f4f6;
+    color: black;
+}
+.light .sidebar {
+    background: #e5e7eb;
+}
+.light .sidebar button {
+    background: #d1d5db;
+    color: black;
+}
+.light .box {
+    background: white;
+}
+</style>
+</head>
+<body>
+<div class="dashboard">
+
+    <div class="sidebar">
+        <h2>Menu</h2>
+        <button>Dashboard</button>
+        <button>Analytics</button>
+        <button>Users</button>
+        <button>Settings</button>
+    </div>
+    <div class="main-content">
+
+        <div class="header">
+            <h2>Admin Dashboard</h2>
+            <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">Light Mode ☀️</button>
+        </div>
+
+        <div class="box-container">
+            <div class="box">Analytics</div>
+            <div class="box">Users</div>
+            <div class="box">Settings</div>
+            <div class="box">Reports</div>
+            <div class="box">Messages</div>
+            <div class="box">Profile</div>
+        </div>
+    </div>
+</div>
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light");
+
+    const btn = document.getElementById("themeBtn");
+
+    if (document.body.classList.contains("light")) {
+        btn.textContent = "Dark Mode 🌙";
+    } else {
+        btn.textContent = "Light Mode ☀️";
+    }
+}
+</script>
+</body>
+</html>
