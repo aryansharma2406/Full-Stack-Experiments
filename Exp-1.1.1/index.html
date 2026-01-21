@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Registration</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: sans-serif;
+      background-color: #f2f2f2;
+    }
+    .box {
+      width: 320px;
+      padding: 20px;
+      border: 2px solid #c31313;
+      background: white;
+    }
+    h2 {
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+      box-sizing: border-box;
+    }
+    .msg {
+      display: none;
+      color: red;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    input:invalid:not(:placeholder-shown) {
+      border: 2px solid red;
+    }
+    input:invalid:not(:placeholder-shown) + .msg {
+      display: block;
+    }
+    button {
+      background: black;
+      color: white;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Student Registration</h2>
+    <form>
+      Full Name:
+      <input type="text" placeholder=" " minlength="6" required>
+      <div class="msg">Must contain 6-50 letters</div>
+      Email:
+      <input type="email" placeholder=" " required>
+      <div class="msg">Valid email required</div>
+      Age:
+      <input type="number" placeholder=" " min="18" max="30" required>
+      <div class="msg">Age must be between 18 and 30</div>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</body>
+</html>
